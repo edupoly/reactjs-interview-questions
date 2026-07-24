@@ -2,23 +2,23 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  var [count, setCount] = useState(0);
-  function inc() {
-    for (var i = 1; i <= 4; i++) {
-      setCount(count + 1);
-    }
+  var [students, setStudents] = useState(["rani", "vani", "sai"]);
+  function addStudent(){
+    var nst = document.getElementById("d1").value;
+    // students.push(nst)
+    setStudents([...students,nst])
   }
   return (
     <div>
       <h1>Edupoly ReactJS Training!!!</h1>
-      <h2>Count:{count}</h2>
-      <button
-        onClick={() => {
-          inc();
-        }}
-      >
-        Inc
-      </button>
+      <h2>Students:</h2>
+      <input type="text" id='d1'/>
+      <button onClick>={()=>{addStudent()}}Add Student</button>
+      <ul>
+        {students.map((stu) => {
+          return <li>{stu}</li>;
+        })}
+      </ul>
     </div>
   );
 }
